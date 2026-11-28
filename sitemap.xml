@@ -1,12 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://sophyron.github.io/</loc>
+    <loc>https://felixdraconis.github.io/sophyron/</loc>
   </url>
   <url>
-    <loc>https://sophyron.github.io/soundtracks.html</loc>
+    <loc>https://felixdraconis.github.io/sophyron/soundtracks.html</loc>
   </url>
   <url>
-    <loc>https://sophyron.github.io/videos.html</loc>
+    <loc>https://felixdraconis.github.io/sophyron/videos.html</loc>
+  </url>
+  <url>
+    <loc>https://felixdraconis.github.io/sophyron/about.html</loc>
   </url>
 </urlset>
