@@ -9,6 +9,8 @@
     "bandcampUrl": "https://sophyron.bandcamp.com/album/summon-seas-ost",
     "youtubeUrl": "https://www.youtube.com/watch?v=ErWR7-lWppQ",
     "tags": ["chiptune", "retro", "gameboy-color", "8-bit"],
+    "manual": true,
+    "experiment": "Can a soundtrack and a manual make you remember a game you never played?",
     "gallery": [
       "assets/releases/summon-seas/Summon Seas ~ GBC ~ 1994 ~ Manual 1 ~ Cover.png",
       "assets/releases/summon-seas/Summon Seas ~ GBC ~ 1994 ~ Manual 2 ~ Story.png",

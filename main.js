@@ -95,6 +95,9 @@ function applyMonthlyBranding() {
     img.setAttribute("src", branding.hero);
   });
 
+  const season = document.getElementById("season");
+  if (season) season.textContent = "Oddities · " + previewDate.toLocaleString("en", { month: "long" });
+
   const control = document.querySelector(".js-branding-debug");
   if (control) {
     const overrideMonthIndex = getBrandingOverrideMonthIndex();
@@ -252,7 +255,7 @@ function renderFeaturedRelease(release) {
           rel: "noreferrer",
         }, "Watch on YouTube"),
         hasGallery && releaseDetailUrl
-          ? el("a", { class: "btn btn-ghost", href: releaseDetailUrl }, "View Gallery")
+          ? el("a", { class: "btn btn-ghost", href: releaseDetailUrl }, release.manual ? "Read the game manual" : "View Gallery")
           : null,
       ]),
     ]),
@@ -284,7 +287,7 @@ function renderReleaseCard(release) {
         el("a", { class: "chip", href: release.bandcampUrl, target: "_blank", rel: "noreferrer" }, "Bandcamp"),
         el("a", { class: "chip", href: release.youtubeUrl, target: "_blank", rel: "noreferrer" }, "YouTube"),
         hasGallery && releaseDetailUrl
-          ? el("a", { class: "chip", href: releaseDetailUrl }, "Gallery")
+          ? el("a", { class: "chip", href: releaseDetailUrl }, release.manual ? "Game manual" : "Gallery")
           : null,
       ]),
     ]),
@@ -417,7 +420,7 @@ function renderReleaseDetail(release) {
         }),
       ]),
       el("div", { class: "release-detail-copy" }, [
-        el("div", { class: "kicker", text: "Release gallery" }),
+        el("div", { class: "kicker", text: release.manual ? "Illustrated game manual" : "Release gallery" }),
         el("h1", { class: "release-detail-title", text: release.title }),
         el("p", { class: "release-detail-blurb muted", text: release.blurb || "" }),
         el("div", { class: "meta-row release-detail-meta" }, [
@@ -451,6 +454,10 @@ function renderReleaseDetail(release) {
         ]),
       ]),
     ]),
+    release.experiment ? el("aside", { class: "experiment" }, [
+      el("h2", {}, "Behind the experiment"),
+      el("p", {}, release.experiment),
+    ]) : null,
     el("section", { class: "section release-gallery-section" }, [
       gallery.length
         ? el(
@@ -561,12 +568,32 @@ async function loadJson(path) {
 }
 
 async function init() {
-  mountBrandingDebugControl();
+  if (new URLSearchParams(location.search).has("debug")) mountBrandingDebugControl();
   mountGalleryLightbox();
   applyMonthlyBranding();
 
   const yearEl = document.getElementById("year");
   if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+  const shelf = document.getElementById("experiments");
+  if (shelf) {
+    document.getElementById("next-month").onclick = () => cycleMonthlyBranding(1);
+    document.getElementById("today").onclick = () => {
+      clearBrandingOverrideMonthIndex();
+      applyMonthlyBranding();
+    };
+    try {
+      const videos = (await loadJson("data/videos.json")).sort(sortNewestVideoFirst);
+      shelf.prepend(...videos.slice(0, 2).map(renderVideoCard));
+      const choices = ["release.html?id=summon-seas-ost", ...videos.map(v => v.youtubeUrl)];
+      const surprise = document.getElementById("surprise");
+      surprise.onclick = () => {
+        surprise.href = choices[Math.floor(Math.random() * choices.length)];
+      };
+    } catch (error) {
+      console.warn("Could not load recent videos", error);
+    }
+  }
 
   const featuredReleaseMount = document.getElementById("featured-release-mount");
   const releaseCatalogMount = document.getElementById("release-catalog-mount");
